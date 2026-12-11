@@ -24,9 +24,10 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
+          cache: maven
 
-      - name: Compile
-        run: javac -Xlint:all -Werror -d out src/Donut.java
+      - name: Build and test
+        run: ./mvnw -B verify
 
       - name: Run
         run: |
@@ -34,7 +35,7 @@ jobs:
           # by `timeout` (exit status 124) means it was still running; any other
           # status means it crashed or exited early.
           set +e
-          timeout 5s java -cp out Donut > output.txt
+          timeout 5s java -jar target/spinning-donut-*.jar > output.txt
           status=$?
           set -e
 

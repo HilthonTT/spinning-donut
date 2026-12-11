@@ -6,14 +6,28 @@ A spinning ASCII donut rendered in the terminal, written in Java.
 
 ## Running
 
-From the repository root:
+Requires Java 17 or later. From the repository root:
 
 ```sh
-javac -d out src/Donut.java
-java -cp out Donut
+./mvnw package
+java -jar target/spinning-donut-1.0.0-SNAPSHOT.jar
 ```
 
+On Windows, use `mvnw.cmd package` instead of `./mvnw package`. The Maven wrapper downloads Maven the first time, so you don't need to install it.
+
+The donut is 35 rows tall, so make the terminal window at least that high.
+
 Press `Ctrl+C` to stop.
+
+## Project layout
+
+```
+src/main/java/io/github/hilthontt/donut/
+  Donut.java       renders one frame of the torus
+  Main.java        terminal loop: draws frames until stopped
+src/test/java/io/github/hilthontt/donut/
+  DonutTest.java   checks frame size, characters and clipping
+```
 
 ## Credits
 
