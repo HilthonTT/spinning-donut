@@ -55,11 +55,11 @@ public final class Donut {
      *         the frame fits in exactly {@link #SCREEN_HEIGHT} terminal rows.
      *         The returned buffer is reused by the next call.
      */
-    public CharSequence render(double a, double b) {
-        double cosA = Math.cos(a);
-        double sinA = Math.sin(a);
-        double cosB = Math.cos(b);
-        double sinB = Math.sin(b);
+    public CharSequence render(final double a, final double b) {
+        final double cosA = Math.cos(a);
+        final double sinA = Math.sin(a);
+        final double cosB = Math.cos(b);
+        final double sinB = Math.sin(b);
 
         for (int row = 0; row < SCREEN_HEIGHT; row++) {
             Arrays.fill(output[row], ' ');
@@ -67,19 +67,19 @@ public final class Donut {
         }
 
         for (double theta = 0; theta < 2 * Math.PI; theta += THETA_SPACING) {
-            double cosTheta = Math.cos(theta);
-            double sinTheta = Math.sin(theta);
+            final double cosTheta = Math.cos(theta);
+            final double sinTheta = Math.sin(theta);
 
             // Point on the circle that is swept around the y-axis to form the torus.
-            double circleX = R2 + R1 * cosTheta;
-            double circleY = R1 * sinTheta;
+            final double circleX = R2 + R1 * cosTheta;
+            final double circleY = R1 * sinTheta;
 
             for (double phi = 0; phi < 2 * Math.PI; phi += PHI_SPACING) {
-                double cosPhi = Math.cos(phi);
-                double sinPhi = Math.sin(phi);
+                final double cosPhi = Math.cos(phi);
+                final double sinPhi = Math.sin(phi);
 
                 // Surface normal · light direction (0, 1, -1); only lit surfaces are drawn.
-                double luminance = cosPhi * cosTheta * sinB
+                final double luminance = cosPhi * cosTheta * sinB
                         - cosA * cosTheta * sinPhi
                         - sinA * sinTheta
                         + cosB * (cosA * sinTheta - cosTheta * sinA * sinPhi);
@@ -87,15 +87,15 @@ public final class Donut {
                     continue;
                 }
 
-                double x = circleX * (cosB * cosPhi + sinA * sinB * sinPhi) - circleY * cosA * sinB;
-                double y = circleX * (sinB * cosPhi - sinA * cosB * sinPhi) + circleY * cosA * cosB;
-                double z = K2 + cosA * circleX * sinPhi + circleY * sinA;
-                double ooz = 1 / z;
+                final double x = circleX * (cosB * cosPhi + sinA * sinB * sinPhi) - circleY * cosA * sinB;
+                final double y = circleX * (sinB * cosPhi - sinA * cosB * sinPhi) + circleY * cosA * cosB;
+                final double z = K2 + cosA * circleX * sinPhi + circleY * sinA;
+                final double ooz = 1 / z;
 
                 // Math.floor (not an int cast) so points just left/above the screen are not
                 // truncated toward zero onto column/row 0.
-                int column = (int) Math.floor(SCREEN_WIDTH / 2.0 + CHAR_ASPECT * K1 * ooz * x);
-                int row = (int) Math.floor(SCREEN_HEIGHT / 2.0 - K1 * ooz * y);
+                final int column = (int) Math.floor(SCREEN_WIDTH / 2.0 + CHAR_ASPECT * K1 * ooz * x);
+                final int row = (int) Math.floor(SCREEN_HEIGHT / 2.0 - K1 * ooz * y);
 
                 if (column < 0 || column >= SCREEN_WIDTH || row < 0 || row >= SCREEN_HEIGHT) {
                     continue;
@@ -104,7 +104,7 @@ public final class Donut {
                 if (ooz > zBuffer[row][column]) {
                     zBuffer[row][column] = ooz;
                     // luminance is at most sqrt(2), so * 8 maps it to 0..11.
-                    int index = Math.min((int) (luminance * 8), LUMINANCE.length() - 1);
+                    final int index = Math.min((int) (luminance * 8), LUMINANCE.length() - 1);
                     output[row][column] = LUMINANCE.charAt(index);
                 }
             }

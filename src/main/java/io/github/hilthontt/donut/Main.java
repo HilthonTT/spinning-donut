@@ -15,7 +15,7 @@ public final class Main {
     private Main() {
     }
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(final String[] args) throws InterruptedException {
         // When stopped with Ctrl+C, move below the last frame and restore the cursor.
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.print("\n" + SHOW_CURSOR);
@@ -24,12 +24,12 @@ public final class Main {
 
         System.out.print(CLEAR_SCREEN + HIDE_CURSOR);
 
-        Donut donut = new Donut();
+        final Donut donut = new Donut();
         double a = 1.0;
         double b = 1.0;
 
         while (true) {
-            long start = System.nanoTime();
+            final long start = System.nanoTime();
 
             // One print call per frame, so the shutdown hook cannot interleave with it.
             System.out.print(CURSOR_HOME + donut.render(a, b));
@@ -39,8 +39,8 @@ public final class Main {
             a = (a + 0.08) % (2 * Math.PI);
             b = (b + 0.03) % (2 * Math.PI);
 
-            long elapsedMillis = (System.nanoTime() - start) / 1_000_000;
-            long sleep = FRAME_MILLIS - elapsedMillis;
+            final long elapsedMillis = (System.nanoTime() - start) / 1_000_000;
+            final long sleep = FRAME_MILLIS - elapsedMillis;
             if (sleep > 0) {
                 Thread.sleep(sleep);
             }
